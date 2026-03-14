@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тротуарная плитка в Курске от производителя | ПЦ Черёмушки</title>
+    <meta name="description" content="Производство тротуарной плитки в Курске. Брусчатка, ромб, старый город, бавария, бордюры, водостоки. Доставка по Курской, Белгородской, Орловской области.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root{--primary:#D32F2F;--primary-dark:#B71C1C;--accent:#FFC107;--dark:#1A1A1A;--gray:#757575;--gray-light:#F5F5F5;--white:#FFF;--shadow:0 4px 20px rgba(0,0,0,0.1)}
+        *{margin:0;padding:0;box-sizing:border-box}
+        html{scroll-behavior:smooth}
+        body{font-family:'Open Sans',sans-serif;font-size:16px;line-height:1.6;color:var(--dark)}
+        h1,h2,h3,h4{font-family:'Montserrat',sans-serif;font-weight:700}
+        .container{max-width:1200px;margin:0 auto;padding:0 20px}
+        .header{position:fixed;top:0;left:0;right:0;background:var(--dark);z-index:1000}
+        .header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 20px;max-width:1200px;margin:0 auto}
+        .logo{display:flex;align-items:center;gap:12px}
+        .logo-icon{width:48px;height:48px;background:linear-gradient(135deg,var(--accent),var(--primary));border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Montserrat';font-weight:900;color:#fff;font-size:18px}
+        .logo-text{color:#fff;font-family:'Montserrat';font-weight:700;font-size:18px}
+        .header-phone{display:flex;align-items:center;gap:20px}
+        .header-phone a{color:#fff;text-decoration:none;font-weight:600}
+        .btn{display:inline-block;padding:14px 32px;font-family:'Montserrat';font-weight:600;font-size:14px;text-decoration:none;border-radius:8px;cursor:pointer;border:none;transition:all 0.3s}
+        .btn-primary{background:var(--primary);color:#fff}
+        .btn-primary:hover{background:var(--primary-dark)}
+        .btn-accent{background:var(--accent);color:var(--dark)}
+        .btn-small{padding:10px 20px;font-size:13px}
+        .hero{padding:140px 0 80px;background:linear-gradient(135deg,var(--dark) 0%,#2D2D2D 100%);color:#fff}
+        .hero-content{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+        .hero h1{font-size:48px;margin-bottom:20px}
+        .hero h1 span{color:var(--accent)}
+        .hero-subtitle{font-size:20px;opacity:0.8;margin-bottom:30px}
+        .hero-stats{display:flex;gap:40px;margin-top:40px}
+        .hero-stat{text-align:center}
+        .hero-stat-value{font-family:'Montserrat';font-size:42px;font-weight:800;color:var(--accent)}
+        .hero-stat-label{font-size:14px;opacity:0.7}
+        .hero-image{border-radius:20px;overflow:hidden}
+        .hero-image img{width:100%;height:400px;object-fit:cover}
+        .section{padding:80px 0}
+        .section-dark{background:var(--gray-light)}
+        .section-header{text-align:center;margin-bottom:50px}
+        .section-header h2{font-size:36px;margin-bottom:15px}
+        .section-header p{color:var(--gray);font-size:18px;max-width:700px;margin:0 auto}
+        .accent-line{width:60px;height:4px;background:var(--primary);margin:0 auto 20px;border-radius:2px}
+        .products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:30px}
+        .product-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);transition:transform 0.3s}
+        .product-card:hover{transform:translateY(-8px)}
+        .product-slider{position:relative;height:250px;overflow:hidden}
+        .product-slides{display:flex;height:100%;transition:transform 0.5s}
+        .product-slide{min-width:100%;height:100%;flex-shrink:0}
+        .product-slide img{width:100%;height:100%;object-fit:cover}
+        .slider-nav{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:5}
+        .slider-dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.5);cursor:pointer}
+        .slider-dot.active{background:#fff;transform:scale(1.2)}
+        .slider-arrows{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 10px;pointer-events:none;z-index:5}
+        .slider-arrow{width:40px;height:40px;background:rgba(0,0,0,0.6);color:#fff;border:none;border-radius:50%;cursor:pointer;pointer-events:auto;font-size:20px}
+        .slider-arrow:hover{background:var(--primary)}
+        .product-badge{position:absolute;top:15px;left:15px;background:var(--primary);color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:600;z-index:2}
+        .product-badge.hit{background:var(--accent);color:var(--dark)}
+        .product-body{padding:25px}
+        .product-body h3{font-size:22px;margin-bottom:8px}
+        .product-size{color:var(--primary);font-weight:600;font-size:14px;margin-bottom:5px}
+        .product-info{color:var(--gray);font-size:14px;margin-bottom:15px}
+        .product-colors{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+        .color-dot{width:32px;height:32px;border-radius:50%;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,0.15);position:relative}
+        .color-dot:hover{transform:scale(1.15)}
+        .color-dot::after{content:attr(data-price);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:5px 10px;border-radius:6px;font-size:12px;white-space:nowrap;opacity:0;pointer-events:none;margin-bottom:8px}
+        .color-dot:hover::after{opacity:1}
+        .product-footer{display:flex;justify-content:space-between;align-items:center}
+        .product-price strong{font-family:'Montserrat';font-size:28px;font-weight:800;color:var(--primary)}
+        .gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+        .gallery-item{position:relative;border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:1}
+        .gallery-item:nth-child(1){grid-column:span 2;grid-row:span 2}
+        .gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
+        .gallery-item:hover img{transform:scale(1.1)}
+        .gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.7),transparent);opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:20px}
+        .gallery-item:hover .gallery-overlay{opacity:1}
+        .gallery-overlay span{color:#fff;font-weight:600}
+        .advantages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+        .advantage-card{text-align:center;padding:30px 20px;background:#fff;border-radius:16px;box-shadow:var(--shadow)}
+        .advantage-icon{font-size:48px;margin-bottom:15px}
+        .advantage-card h3{font-size:18px;margin-bottom:10px}
+        .advantage-card p{color:var(--gray);font-size:14px}
+        .delivery-content{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+        .delivery-image{border-radius:16px;overflow:hidden}
+        .delivery-image img{width:100%;height:400px;object-fit:cover}
+        .delivery-info h3{font-size:28px;margin-bottom:20px}
+        .delivery-info>p{margin-bottom:20px;color:var(--gray)}
+        .delivery-list{list-style:none;margin-bottom:20px}
+        .delivery-list li{padding:10px 0;border-bottom:1px solid var(--gray-light);display:flex;align-items:center;gap:12px}
+        .delivery-list li::before{content:'✓';color:var(--primary);font-weight:bold}
+        .cta{background:linear-gradient(135deg,var(--primary),var(--primary-dark));padding:80px 0;text-align:center;color:#fff}
+        .cta h2{font-size:36px;margin-bottom:15px}
+        .cta p{font-size:18px;opacity:0.9;margin-bottom:30px}
+        .cta-form{display:flex;gap:15px;max-width:500px;margin:0 auto}
+        .cta-form input{flex:1;padding:16px 20px;border:none;border-radius:8px;font-size:16px}
+        .cta-form button{padding:16px 32px;background:var(--accent);color:var(--dark);border:none;border-radius:8px;font-family:'Montserrat';font-weight:700;cursor:pointer}
+        .contacts-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+        .contact-item{display:flex;align-items:flex-start;gap:15px;margin-bottom:25px}
+        .contact-icon{width:50px;height:50px;background:var(--primary);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px}
+        .contact-text h4{font-size:16px;margin-bottom:5px}
+        .contact-text a,.contact-text p{color:var(--gray);text-decoration:none;font-size:15px}
+        .contact-text a:hover{color:var(--primary)}
+        .map-container{border-radius:16px;overflow:hidden}
+        .map-container iframe{width:100%;height:350px;border:none}
+        .footer{background:var(--dark);color:#fff;padding:40px 0 20px}
+        .footer-content{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px;border-bottom:1px solid rgba(255,255,255,0.1);margin-bottom:20px}
+        .footer-links{display:flex;gap:30px}
+        .footer-links a{color:rgba(255,255,255,0.7);text-decoration:none}
+        .footer-links a:hover{color:var(--accent)}
+        .footer-copy{text-align:center;color:rgba(255,255,255,0.5);font-size:14px}
+        .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:2000;align-items:center;justify-content:center;padding:20px}
+        .modal.active{display:flex}
+        .modal-content{background:#fff;border-radius:20px;padding:40px;max-width:450px;width:100%;position:relative}
+        .modal-close{position:absolute;top:15px;right:15px;width:40px;height:40px;border:none;background:var(--gray-light);border-radius:50%;cursor:pointer;font-size:20px}
+        .modal h3{font-size:24px;margin-bottom:10px}
+        .modal p{color:var(--gray);margin-bottom:25px}
+        .form-group{margin-bottom:20px}
+        .form-group input{width:100%;padding:16px;border:2px solid var(--gray-light);border-radius:10px;font-size:16px}
+        .form-group input:focus{outline:none;border-color:var(--primary)}
+        .modal .btn{width:100%;padding:16px}
+        .form-consent{font-size:12px;color:var(--gray);margin-top:15px}
+        .form-consent a{color:var(--primary)}
+        .lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:3000;align-items:center;justify-content:center}
+        .lightbox.active{display:flex}
+        .lightbox img{max-width:90%;max-height:90%;border-radius:8px}
+        .lightbox-close{position:absolute;top:20px;right:20px;width:50px;height:50px;background:rgba(255,255,255,0.1);border:none;border-radius:50%;color:#fff;font-size:28px;cursor:pointer}
+        .lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;background:rgba(255,255,255,0.1);border:none;border-radius:50%;color:#fff;font-size:24px;cursor:pointer}
+        .lightbox-prev{left:20px}
+        .lightbox-next{right:20px}
+        .telegram-float{position:fixed;bottom:30px;right:30px;width:60px;height:60px;background:#0088cc;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;text-decoration:none;box-shadow:0 4px 20px rgba(0,136,204,0.4);z-index:999}
+        .telegram-float:hover{transform:scale(1.1)}
+        .info-block{background:#fff;padding:40px;border-radius:16px;margin-bottom:30px;box-shadow:var(--shadow)}
+        .info-block h3{color:var(--primary);margin-bottom:15px;font-size:22px}
+        .info-block p{margin-bottom:10px}
+        @media(max-width:1024px){.hero-content{grid-template-columns:1fr;text-align:center}.hero-image{display:none}.hero-stats{justify-content:center}.advantages-grid,.gallery-grid{grid-template-columns:repeat(2,1fr)}.contacts-grid,.delivery-content{grid-template-columns:1fr}}
+        @media(max-width:768px){.header-phone span{display:none}.hero h1{font-size:32px}.products-grid{grid-template-columns:1fr}.advantages-grid{grid-template-columns:1fr 1fr}.cta-form{flex-direction:column}.footer-content{flex-direction:column;gap:20px}}
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <div class="header-inner">
+            <div class="logo"><div class="logo-icon">ПЦ</div><div class="logo-text">Черёмушки</div></div>
+            <div class="header-phone">
+                <a href="tel:+79611918654">8 (961) 191-86-54</a>
+                <button class="btn btn-primary" onclick="openModal()">Оставить заявку</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div>
+                    <h1>Тротуарная плитка <span>от производителя</span></h1>
+                    <p class="hero-subtitle">Производим брусчатку, ромб, старый город, баварию и бордюры в Курской области. Доставляем по всему Черноземью.</p>
+                    <div style="display:flex;gap:15px;flex-wrap:wrap;justify-content:center">
+                        <a href="#catalog" class="btn btn-accent">Смотреть каталог</a>
+                        <a href="#catalog" class="btn btn-primary">Узнать цены</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat"><div class="hero-stat-value">16</div><div class="hero-stat-label">лет на рынке</div></div>
+                        <div class="hero-stat"><div class="hero-stat-value">3</div><div class="hero-stat-label">региона доставки</div></div>
+                        <div class="hero-stat"><div class="hero-stat-value">1000+</div><div class="hero-stat-label">довольных клиентов</div></div>
+                    </div>
+                </div>
+                <div class="hero-image"><img src="img/romb_raznye_cveta_vitrina.jpg" alt="Тротуарная плитка"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="catalog">
+        <div class="container">
+            <div class="section-header">
+                <div class="accent-line"></div>
+                <h2>Наша продукция</h2>
+                <p>Выгодная цена благодаря собственному производству. Мы контролируем все этапы создания продукции и предлагаем низкие цены без потери качества.</p>
+                <a href="price.xlsx" download class="btn btn-accent" style="margin-top:20px">📥 Скачать прайс-лист (Excel)</a>
+            </div>
+            <div class="products-grid">
+                <!-- Брусчатка 45мм -->
+                <div class="product-card">
+                    <div class="product-slider" data-slider>
+                        <span class="product-badge hit">Хит продаж</span>
+                        <div class="product-slides">
+                            <div class="product-slide"><img src="img/bruschatka_colormix_elochka.jpg" alt="Брусчатка"></div>
+                            <div class="product-slide"><img src="img/bruschatka_krasnaya_zheltaya_ukladka.jpg" alt="Брусчатка"></div>
+                            <div class="product-slide"><img src="img/bruschatka_zheltaya_krupno.jpg" alt="Брусчатка"></div>
+                        </div>
+                        <div class="slider-arrows"><button class="slider-arrow" onclick="slideProduct(this,-1)">&#10094;</button><button class="slider-arrow" onclick="slideProduct(this,1)">&#10095;</button></div>
+                        <div class="slider-nav"></div>
+                    </div>
+                    <div class="product-body">
+                        <h3>Брусчатка 45 мм</h3>
+                        <div class="product-size">100x200x45 мм</div>
+                        <div class="product-info">50 шт/м2 - поддон 15 м2</div>
+                        <div class="product-colors">
+                            <span class="color-dot" style="background:#808080" data-price="Серая 460р/м2"></span>
+                            <span class="color-dot" style="background:#c0392b" data-price="Красная 530р/м2"></span>
+                            <span class="color-dot" style="background:#d4a017" data-price="Желтая 530р/м2"></span>
+                            <span class="color-dot" style="background:#5D4037" data-price="Коричневая 530р/м2"></span>
+                            <span class="color-dot" style="background:#1a1a1a" data-price="Черная 530р/м2"></span>
+                            <span class="color-dot" style="background:#f5f5f5;border:1px solid #ddd" data-price="Белая 620р/м2"></span>
+                        </div>
+                        <div class="product-footer"><div class="product-price">от <strong>460</strong> р/м2</div><button class="btn btn-primary btn-small" onclick="openModal()">Заказать</button></div>
+                    </div>
+                </div>
+
+                <!-- Брусчатка 60мм -->
+                <div class="product-card">
+                    <div class="product-slider" data-slider>
+                        <span class="product-badge">Усиленная</span>
+                        <div class="product-slides">
+                            <div class="product-slide"><img src="img/bruschatka_korichnevaya_tolshina.jpg" alt="Брусчатка 60мм"></div>
+                            <div class="product-slide"><img src="img/bruschatka_krasnaya_tolshina.jpg" alt="Брусчатка"></div>
+                            <div class="product-slide"><img src="img/bruschatka_krasnaya_krupno.jpg" alt="Брусчатка"></div>
+                        </div>
+                        <div class="slider-arrows"><button class="slider-arrow" onclick="slideProduct(this,-1)">&#10094;</button><button class="slider-arrow" onclick="slideProduct(this,1)">&#10095;</button></div>
+                        <div class="slider-nav"></div>
+                    </div>
+                    <div class="product-body">
+                        <h3>Брусчатка 60 мм</h3>
+                        <div class="product-size">100x200x60 мм</div>
+                        <div class="product-info">50 шт/м2 - поддон 13 м2 - для авто</div>
+                        <div class="product-colors">
+                            <span class="color-dot" style="background:#808080" data-price="Серая 510р/м2"></span>
+                            <span class="color-dot" style="background:#c0392b" data-price="Красная 610р/м2"></span>
+                            <span class="color-dot" style="background:#d4a017" data-price="Желтая 610р/м2"></span>
+                            <span class="color-dot" style="background:#5D4037" data-price="Коричневая 610р/м2"></span>
+                            <span class="color-dot" style="background:#1a1a1a" data-price="Черная 610р/м2"></span>
+                            <span class="color-dot" style="background:#f5f5f5;border:1px solid #ddd" data-price="Белая 700р/м2"></span>
+                        </div>
+                        <div class="product-footer"><div class="product-price">от <strong>510</strong> р/м2</div><button class="btn btn-primary btn-small" onclick="openModal()">Заказать</button></div>
+                    </div>
+                </div>
+
+                <!-- Ромб -->
+                <div class="product-card">
+                    <div class="product-slider" data-slider>
+                        <span class="product-badge hit">3D эффект</span>
+                        <div class="product-slides">
+                            <div class="product-slide"><img src="img/romb_colormix_krupno.jpg" alt="Ромб"></div>
+                            <div class="product-slide"><img src="img/romb_krasnyj_belyj_krupno.jpg" alt="Ромб"></div>
+                            <div class="product-slide"><img src="img/romb_raznye_cveta_vitrina.jpg" alt="Ромб"></div>
+                        </div>
+                        <div class="slider-arrows"><button class="slider-arrow" onclick="slideProduct(this,-1)">&#10094;</button><button class="slider-arrow" onclick="slideProduct(this,1)">&#10095;</button></div>
+                        <div class="slider-nav"></div>
+                    </div>
+                    <div class="product-body">
+                        <h3>Ромб</h3>
+                        <div class="product-size">141x141x60 мм</div>
+                        <div class="product-info">58 шт/м2 - поддон 8,7 м2 - 3D укладка</div>
+                        <div class="product-colors">
+                            <span class="color-dot" style="background:#808080" data-price="Серая 530р/м2"></span>
+                            <span class="color-dot" style="background:#c0392b" data-price="Красная 640р/м2"></span>
+                            <span class="color-dot" style="background:#d4a017" data-price="Желтая 640р/м2"></span>
+                            <span class="color-dot" style="background:#5D4037" data-price="Коричневая 640р/м2"></span>
+                            <span class="color-dot" style="background:#f5f5f5;border:1px solid #ddd" data-price="Белая 720р/м2"></span>
+                        </div>
+                        <div class="product-footer"><div class="product-price">от <strong>530</strong> р/м2</div><button class="btn btn-primary btn-small" onclick="openModal()">Заказать</button></div>
+                    </div>
+                </div>
+
+                <!-- Бавария -->
+                <div class="product-card">
+                    <div class="product-slider" data-slider>
+                        <span class="product-badge">Популярная</span>
+                        <div class="product-slides">
+                            <div class="product-slide"><img src="img/staryj_gorod_colormix.jpg" alt="Бавария"></div>
+                            <div class="product-slide"><img src="img/staryj_gorod_colormix_2.jpg" alt="Бавария"></div>
+                        </div>
+                        <div class="slider-arrows"><button class="slider-arrow" onclick="slideProduct(this,-1)">&#10094;</button><button class="slider-arrow" onclick="slideProduct(this,1)">&#10095;</button></div>
+                        <div class="slider-nav"></div>
+                    </div>
+                    <div class="product-body">
+                        <h3>Бавария</h3>
+                        <div class="product-size">3 формата, толщина 60 мм</div>
+                        <div class="product-info">поддон 11,4 м2 - хаотичная укладка</div>
+                        <div class="product-colors">
+                            <span class="color-dot" style="background:#808080" data-price="Серая 530р/м2"></span>
+                            <span class="color-dot" style="background:#c0392b" data-price="Красная 640р/м2"></span>
+                            <span class="color-dot" style="background:#d4a017" data-price="Желтая 640р/м2"></span>
+                            <span class="color-dot" style="background:#5D4037" data-price="Коричневая 640р/м2"></span>
+                            <span class="color-dot" style="background:#1a1a1a" data-price="Черная 640р/м2"></span>
+                            <span class="color-dot" style="background:#f5f5f5;border:1px solid #ddd" data-price="Белая 720р/м2"></span>
+                        </div>
+                        <div class="product-footer"><div class="product-price">от <strong>530</strong> р/м2</div><button class="btn btn-primary btn-small" onclick="openModal()">Заказать</button></div>
+                    </div>
+                </div>
+
+                <!-- Старый город -->
+                <div class="product-card">
+                    <div class="product-slider" data-slider>
+                        <div class="product-slides">
+                            <div class="product-slide"><img src="img/staryj_gorod_seraya_sklad.jpg" alt="Старый город"></div>
+                            <div class="product-slide"><img src="img/staryj_gorod_krasnaya_sklad.jpg" alt="Старый город"></div>
+                        </div>
+                        <div class="slider-arrows"><button class="slider-arrow" onclick="slideProduct(this,-1)">&#10094;</button><button class="slider-arrow" onclick="slideProduct(this,1)">&#10095;</button></div>
+                        <div class="slider-nav"></div>
+                    </div>
+                    <div class="product-body">
+                        <h3>Старый город</h3>
+                        <div class="product-size">3 формата, толщина 60 мм</div>
+                        <div class="product-info">поддон 11,4 м2 - хаотичная укладка</div>
+                        <div class="product-colors">
+                            <span class="color-dot" style="background:#808080" data-price="Серая 530р/м2"></span>
+                            <span class="color-dot" style="background:#c0392b" data-price="Красная 640р/м2"></span>
+                            <span class="color-dot" style="background:#d4a017" data-price="Желтая 640р/м2"></span>
+                            <span class="color-dot" style="background:#5D4037" data-price="Коричневая 640р/м2"></span>
+                            <span class="color-dot" style="background:#1a1a1a" data-price="Черная 640р/м2"></span>
+                            <span class="color-dot" style="background:#f5f5f5;border:1px solid #ddd" data-price="Белая 720р/м2"></span>
+                        </div>
+                        <div class="product-footer"><div class="product-price">от <strong>530</strong> р/м2</div><button class="btn btn-primary btn-small" onclick="openModal()">Заказать</button></div>
+                    </div>
+                </div>
+
+                <!-- Бордюр дорожный -->
+                <div class="product-card">
+                    <div class="product-slider" data-slider>
+                        <div class="product-slides">
+                            <div class="product-slide"><img src="img/bordur_dorozhnyj_seryj.jpg" alt="Бордюр дорожный"></div>
+                        </div>
+                        <div class="slider-nav"></div>
+                    </div>
+                    <div class="product-body">
+                        <h3>Бордюр дорожный</h3>
+                        <div class="product-size">1000x300x150 мм</div>
+                        <div class="product-info">Для дорог и парковок</div>
+                        <div class="product-colors">
+                            <span class="color-dot" style="background:#808080" data-price="Серый 390р"></span>
+                        </div>
+                        <div class="product-footer"><div class="product-price"><strong>390</strong> р/шт</div><button class="btn btn-primary btn-small" onclick="openModal()">Заказать</button></div>
+                    </div>
+                </div>
+
+                <!-- Поребрик -->
+                <div class="product-card">
+                    <div class="product-slider" data-slider>
+                        <div class="product-slides">
+                            <div class="product-slide"><img src="img/porebrik_seryj_sklad.jpg" alt="Поребрик"></div>
+                            <div class="product-slide"><img src="img/porebrik_krasnyj.jpg" alt="Поребрик"></div>
+                            <div class="product-slide"><img src="img/porebrik_korichnevyj.jpg" alt="Поребрик"></div>
+                        </div>
+                        <div class="slider-arrows"><button class="slider-arrow" onclick="slideProduct(this,-1)">&#10094;</button><button class="slider-arrow" onclick="slideProduct(this,1)">&#10095;</button></div>
+                        <div class="slider-nav"></div>
+                    </div>
+                    <div class="product-body">
+                        <h3>Поребрик</h3>
+                        <div class="product-size">1000x200x80 мм</div>
+                        <div class="product-info">Садовый бордюр</div>
+                        <div class="product-colors">
+                            <span class="color-dot" style="background:#808080" data-price="Серый 210р"></span>
+                            <span class="color-dot" style="background:#c0392b" data-price="Красный 240р"></span>
+                            <span class="color-dot" style="background:#5D4037" data-price="Коричневый 240р"></span>
+                        </div>
+                        <div class="product-footer"><div class="product-price">от <strong>210</strong> р/шт</div><button class="btn btn-primary btn-small" onclick="openModal()">Заказать</button></div>
+                    </div>
+                </div>
+
+                <!-- Водосток -->
+                <div class="product-card">
+                    <div class="product-slider" data-slider>
+                        <div class="product-slides">
+                            <div class="product-slide"><img src="img/vodostok_seryj_krupno.jpg" alt="Водосток"></div>
+                            <div class="product-slide"><img src="img/vodostok_seryj_sklad.jpg" alt="Водосток"></div>
+                        </div>
+                        <div class="slider-arrows"><button class="slider-arrow" onclick="slideProduct(this,-1)">&#10094;</button><button class="slider-arrow" onclick="slideProduct(this,1)">&#10095;</button></div>
+                        <div class="slider-nav"></div>
+                    </div>
+                    <div class="product-body">
+                        <h3>Водосток</h3>
+                        <div class="product-size">500x200x60 мм</div>
+                        <div class="product-info">Отвод дождевой воды</div>
+                        <div class="product-colors">
+                            <span class="color-dot" style="background:#808080" data-price="Серый 120р"></span>
+                        </div>
+                        <div class="product-footer"><div class="product-price"><strong>120</strong> р/шт</div><button class="btn btn-primary btn-small" onclick="openModal()">Заказать</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция про производство -->
+    <section class="section section-dark">
+        <div class="container">
+            <div class="info-block">
+                <h3>Выгодная цена благодаря собственному производству</h3>
+                <p>Мы гордимся тем, что имеем собственное производство. Это позволяет нам контролировать все этапы создания продукции и оптимизировать процессы, что, в свою очередь, снижает издержки. Благодаря этому мы можем предложить вам более низкие цены без потери качества.</p>
+                <p>Наше производство работает эффективно и на современном оборудовании, что позволяет минимизировать затраты на производство. Отсутствие посредников также способствует снижению конечной стоимости продукции для вас.</p>
+                <p>Покупая наши товары, вы не только получаете качественный продукт, но и экономите благодаря нашей эффективной производственной модели. Мы уверены, что вы оцените наши цены и останетесь довольны сотрудничеством с нами.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="gallery">
+        <div class="container">
+            <div class="section-header">
+                <div class="accent-line"></div>
+                <h2>Примеры укладки</h2>
+                <p>Посмотрите, как смотрится наша плитка в реальных проектах</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox(0)"><img src="img/romb_raznye_cveta_vitrina.jpg" alt="Ромб"><div class="gallery-overlay"><span>Ромб - 3D эффект</span></div></div>
+                <div class="gallery-item" onclick="openLightbox(1)"><img src="img/bruschatka_colormix_elochka.jpg" alt="Брусчатка"><div class="gallery-overlay"><span>Брусчатка - елочка</span></div></div>
+                <div class="gallery-item" onclick="openLightbox(2)"><img src="img/bruschatka_seraya_chernaya_zheltaya_uzor.jpg" alt="Узор"><div class="gallery-overlay"><span>Геометрический узор</span></div></div>
+                <div class="gallery-item" onclick="openLightbox(3)"><img src="img/bruschatka_colormix_ukladka_1.jpg" alt="Колор-микс"><div class="gallery-overlay"><span>Колор-микс</span></div></div>
+                <div class="gallery-item" onclick="openLightbox(4)"><img src="img/staryj_gorod_colormix.jpg" alt="Бавария"><div class="gallery-overlay"><span>Бавария</span></div></div>
+                <div class="gallery-item" onclick="openLightbox(5)"><img src="img/romb_colormix_krupno.jpg" alt="Ромб"><div class="gallery-overlay"><span>Ромб - микс</span></div></div>
+                <div class="gallery-item" onclick="openLightbox(6)"><img src="img/bruschatka_krasnaya_zheltaya_seraya_ukladka.jpg" alt="Укладка"><div class="gallery-overlay"><span>Трехцветная укладка</span></div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-dark">
+        <div class="container">
+            <div class="section-header"><div class="accent-line"></div><h2>Почему мы</h2><p>Работаем напрямую без посредников</p></div>
+            <div class="advantages-grid">
+                <div class="advantage-card"><div class="advantage-icon">🏭</div><h3>Свое производство</h3><p>Полный цикл производства. Контроль качества на каждом этапе.</p></div>
+                <div class="advantage-card"><div class="advantage-icon">💰</div><h3>Цены завода</h3><p>Без наценок посредников. Выгодные цены для всех.</p></div>
+                <div class="advantage-card"><div class="advantage-icon">🚚</div><h3>Своя доставка</h3><p>Доставляем по Курску, Белгороду, Орлу. Манипулятор в наличии.</p></div>
+                <div class="advantage-card"><div class="advantage-icon">⭐</div><h3>16 лет опыта</h3><p>Работаем с 2009 года. Более 1000 довольных клиентов.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="delivery">
+        <div class="container">
+            <div class="delivery-content">
+                <div class="delivery-image"><img src="img/dostavka_mashiny.jpg" alt="Доставка"></div>
+                <div class="delivery-info">
+                    <h3>Доставка по Черноземью</h3>
+                    <p>Имея собственный автопарк, компания получает преимущества для оптимизации доставки:</p>
+                    <ul class="delivery-list">
+                        <li>Контроль над графиками</li>
+                        <li>Оптимизация маршрутов</li>
+                        <li>Снижение зависимости от посредников</li>
+                        <li>Повышение качества сервиса</li>
+                        <li>Быстрое реагирование на изменения</li>
+                        <li>Индивидуальный подход к клиентам</li>
+                        <li>Курск, Белгород, Орел и области</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="openModal()">Рассчитать доставку</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>Нужна консультация?</h2>
+            <p>Оставьте номер - перезвоним за 5 минут</p>
+            <form class="cta-form" id="ctaForm" onsubmit="submitForm(event,this)">
+                <input type="text" name="name" placeholder="Ваше имя" required>
+                <input type="tel" name="phone" placeholder="Телефон" required>
+                <button type="submit">Перезвоните мне</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="section" id="contacts">
+        <div class="container">
+            <div class="section-header"><div class="accent-line"></div><h2>Контакты</h2><p>Приезжайте на производство - покажем все вживую</p></div>
+            <div class="contacts-grid">
+                <div>
+                    <div class="contact-item"><div class="contact-icon">📞</div><div class="contact-text"><h4>Телефоны</h4><a href="tel:+79611918654">8 (961) 191-86-54</a><br><a href="tel:+79036397016">8 (903) 639-70-16</a></div></div>
+                    <div class="contact-item"><div class="contact-icon">📧</div><div class="contact-text"><h4>Почта</h4><a href="mailto:stroi046@yandex.ru">stroi046@yandex.ru</a></div></div>
+                    <div class="contact-item"><div class="contact-icon">📍</div><div class="contact-text"><h4>Адрес</h4><p>Курская область, Курский район, поселок Черемушки</p></div></div>
+                    <div class="contact-item"><div class="contact-icon">🕐</div><div class="contact-text"><h4>Режим работы</h4><p>Пн-Пт: 8:00-16:00<br>Сб-Вс: выходной</p></div></div>
+                </div>
+                <div class="map-container"><iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A51.733333%2C36.1&amp;source=constructor" allowfullscreen></iframe></div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo"><div class="logo-icon">ПЦ</div><div class="logo-text">Черемушки</div></div>
+                <div class="footer-links">
+                    <a href="#catalog">Каталог</a>
+                    <a href="#gallery">Примеры работ</a>
+                    <a href="#delivery">Доставка</a>
+                    <a href="#contacts">Контакты</a>
+                    <a href="https://vk.com/stroi046" target="_blank">ВКонтакте</a>
+                </div>
+            </div>
+            <p class="footer-copy">© 2009-2025 ПЦ Черемушки. Производство тротуарной плитки в Курске.</p>
+        </div>
+    </footer>
+
+    <a href="https://t.me/+79611918654" class="telegram-float" target="_blank">✈</a>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <h3>Оставить заявку</h3>
+            <p>Заполните форму и мы перезвоним вам в течение 5 минут</p>
+            <form id="modalForm" onsubmit="submitForm(event,this)">
+                <div class="form-group"><input type="text" name="name" placeholder="Ваше имя" required></div>
+                <div class="form-group"><input type="tel" name="phone" placeholder="Телефон" required></div>
+                <button type="submit" class="btn btn-primary">Отправить заявку</button>
+                <p class="form-consent">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных</p>
+            </form>
+        </div>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">×</button>
+        <button class="lightbox-nav lightbox-prev" onclick="changeLightbox(-1)">&#10094;</button>
+        <img src="" alt="Фото" id="lightboxImg">
+        <button class="lightbox-nav lightbox-next" onclick="changeLightbox(1)">&#10095;</button>
+    </div>
+
+    <script>
+        document.querySelectorAll('[data-slider]').forEach(function(slider){
+            var slides=slider.querySelector('.product-slides');
+            var nav=slider.querySelector('.slider-nav');
+            var count=slides.children.length;
+            var current=0;
+            for(var i=0;i<count;i++){
+                var dot=document.createElement('span');
+                dot.className='slider-dot'+(i===0?' active':'');
+                dot.setAttribute('data-index',i);
+                dot.onclick=function(){goToSlide(parseInt(this.getAttribute('data-index')))};
+                nav.appendChild(dot);
+            }
+            function goToSlide(n){
+                current=n;
+                slides.style.transform='translateX(-'+current*100+'%)';
+                var dots=nav.querySelectorAll('.slider-dot');
+                for(var j=0;j<dots.length;j++){
+                    dots[j].className='slider-dot'+(j===current?' active':'');
+                }
+            }
+            slider.goToSlide=goToSlide;
+            slider.getCount=function(){return count};
+            slider.getCurrent=function(){return current};
+        });
+        function slideProduct(btn,dir){
+            var slider=btn.closest('[data-slider]');
+            var count=slider.getCount();
+            var current=slider.getCurrent();
+            current=(current+dir+count)%count;
+            slider.goToSlide(current);
+        }
+        function openModal(){document.getElementById('modal').classList.add('active');document.body.style.overflow='hidden'}
+        function closeModal(){document.getElementById('modal').classList.remove('active');document.body.style.overflow=''}
+        document.getElementById('modal').onclick=function(e){if(e.target===this)closeModal()};
+        var galleryImages=['img/romb_raznye_cveta_vitrina.jpg','img/bruschatka_colormix_elochka.jpg','img/bruschatka_seraya_chernaya_zheltaya_uzor.jpg','img/bruschatka_colormix_ukladka_1.jpg','img/staryj_gorod_colormix.jpg','img/romb_colormix_krupno.jpg','img/bruschatka_krasnaya_zheltaya_seraya_ukladka.jpg'];
+        var lightboxIndex=0;
+        function openLightbox(i){lightboxIndex=i;document.getElementById('lightboxImg').src=galleryImages[i];document.getElementById('lightbox').classList.add('active');document.body.style.overflow='hidden'}
+        function closeLightbox(){document.getElementById('lightbox').classList.remove('active');document.body.style.overflow=''}
+        function changeLightbox(dir){lightboxIndex=(lightboxIndex+dir+galleryImages.length)%galleryImages.length;document.getElementById('lightboxImg').src=galleryImages[lightboxIndex]}
+        document.getElementById('lightbox').onclick=function(e){if(e.target===this)closeLightbox()};
+        function submitForm(e,form){e.preventDefault();var formData=new FormData(form);fetch('send.php',{method:'POST',body:formData}).then(function(r){return r.text()}).then(function(){alert('Спасибо! Мы скоро перезвоним.');form.reset();closeModal()}).catch(function(){alert('Ошибка. Позвоните: 8 (961) 191-86-54')})}
+        window.onscroll=function(){document.getElementById('header').classList.toggle('scrolled',window.scrollY>50)};
+    </script>
+</body>
+</html>

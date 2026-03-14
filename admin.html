@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Админка — ПЦ Черёмушки</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f0f0f0;
+            min-height: 100vh;
+            padding: 15px;
+            padding-bottom: 100px;
+        }
+        .header {
+            background: linear-gradient(135deg, #D32F2F, #B71C1C);
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .header h1 { font-size: 22px; margin-bottom: 5px; }
+        .header p { font-size: 14px; opacity: 0.9; }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #D32F2F;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .info-box {
+            background: #E3F2FD;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 20px;
+        }
+        .info-box h3 { font-size: 14px; color: #1565C0; margin-bottom: 8px; }
+        .info-box p { font-size: 13px; color: #555; line-height: 1.5; }
+        
+        .section {
+            background: white;
+            border-radius: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+        .section-header {
+            background: #fafafa;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .section-header h2 { font-size: 16px; color: #333; }
+        .section-body { padding: 10px; }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .photo-card {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #eee;
+        }
+        .photo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .photo-card label {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+        .photo-card label:active { background: rgba(211,47,47,0.5); }
+        .photo-card label span {
+            background: rgba(0,0,0,0.6);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .photo-card input { display: none; }
+        
+        .photo-single {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 10px;
+        }
+        .photo-single img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .photo-single-info { flex: 1; }
+        .photo-single-info h4 { font-size: 14px; color: #333; }
+        .photo-single-info p { font-size: 12px; color: #999; }
+        .btn-upload {
+            background: #D32F2F;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #333;
+            color: white;
+            padding: 14px 24px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 1000;
+        }
+        .toast.success { background: #4CAF50; }
+        .toast.error { background: #D32F2F; }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        
+        .loading {
+            position: fixed;
+            inset: 0;
+            background: rgba(255,255,255,0.9);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+        .loading.show { display: flex; }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #eee;
+            border-top-color: #D32F2F;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        .loading p { margin-top: 15px; color: #666; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<div id="login" style="position:fixed;inset:0;background:#f0f0f0;display:flex;align-items:center;justify-content:center;z-index:9999">
+<div style="background:#fff;padding:30px;border-radius:16px;text-align:center;max-width:300px;width:90%">
+<h2 style="margin-bottom:20px">🔐 Вход</h2>
+<input type="password" id="pass" placeholder="Пароль" style="width:100%;padding:15px;border:2px solid #ddd;border-radius:8px;font-size:16px;margin-bottom:15px">
+<button onclick="checkPass()" style="width:100%;padding:15px;background:#D32F2F;color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:600">Войти</button>
+</div>
+</div>
+<script>
+function checkPass(){if(document.getElementById('pass').value==='plitka2024'){document.getElementById('login').style.display='none';localStorage.setItem('admin','1')}else{alert('Неверный пароль')}}
+if(localStorage.getItem('admin')==='1')document.getElementById('login').style.display='none';
+</script>
+
+<a href="index.html" class="back-link">← На сайт</a>
+
+<div class="header">
+    <h1>🔧 Админ-панель</h1>
+    <p>Нажмите на фото чтобы заменить</p>
+</div>
+
+<div class="info-box">
+    <h3>💡 Как это работает:</h3>
+    <p>Нажмите 📷 на фото → выберите новое из галереи → готово!</p>
+</div>
+
+<div class="section">
+    <div class="section-header"><span>🏠</span><h2>Главная</h2></div>
+    <div class="photo-single">
+        <img src="img/romb_raznye_cveta_vitrina.jpg" id="p_hero">
+        <div class="photo-single-info"><h4>Главное фото</h4><p>Шапка сайта</p></div>
+        <label class="btn-upload">Заменить<input type="file" accept="image/*" onchange="upload(this,'romb_raznye_cveta_vitrina.jpg','p_hero')"></label>
+    </div>
+</div>
+
+<div class="section">
+    <div class="section-header"><span>🧱</span><h2>Брусчатка 45 мм</h2></div>
+    <div class="section-body"><div class="photo-grid">
+        <div class="photo-card"><img src="img/bruschatka_colormix_elochka.jpg" id="p_b45_1"><label><span>📷</span><input type="file" accept="image/*" onchange="upload(this,'bruschatka_colormix_elochka.jpg','p_b45_1')"></label></div>
+        <div class="photo-card"><img src="img/bruschatka_krasnaya_zheltaya_ukladka.jpg" id="p_b45_2"><label><span>📷</span><input type="file" accept="image/*" onchange="upload(this,'bruschatka_krasnaya_zheltaya_ukladka.jpg','p_b45_2')"></label></div>
+        <div class="photo-card"><img src="img/bruschatka_zheltaya_krupno.jpg" id="p_b45_3"><label><span>📷</span><input type="file" accept="image/*" onchange="upload(this,'bruschatka_zheltaya_krupno.jpg','p_b45_3')"></label></div>
+    </div></div>
+</div>
+
+<div class="section">
+    <div class="section-header"><span>🧱</span><h2>Брусчатка 60 мм</h2></div>
+    <div class="section-body"><div class="photo-grid">
+        <div class="photo-card"><img src="img/bruschatka_korichnevaya_tolshina.jpg" id="p_b60_1"><label><span>📷</span><input type="file" accept="image/*" onchange="upload(this,'bruschatka_korichnevaya_tolshina.jpg','p_b60_1')"></label></div>
+        <div class="photo-card"><img src="img/bruschatka_krasnaya_tolshina.jpg" id="p_b60_2"><label><span>📷</span><input type="file" accept="image/*" onchange="upload(this,'bruschatka_krasnaya_tolshina.jpg','p_b60_2')"></label></div>
+        <div class="photo-card"><img src="img/bruschatka_krasnaya_krupno.jpg" id="p_b60_3"><label><span>📷</span><input type="file" accept="image/*" onchange="upload(this,'bruschatka_krasnaya_krupno.jpg','p_b60_3')"></label></div>
+    </div></div>
+</div>
+
+<div class="section">
+    <div class="section-header"><span>🔷</span><h2>Ромб</h2></div>
+    <div class="section-body"><div class="photo-grid">
+        <div class="photo-card"><img src="img/romb_colormix_krupno.jpg" id="p_r_1"><label><span>📷</span><input type="file" accept="image/*" onchange="upload(this,'romb_colormix_krupno.jpg','p_r_1')"></label></div>
+        <div class="photo-card"><img src="img/romb_krasnyj_belyj_krupno.jpg" id="p_r_2"><label><span>📷</span><input type="file" accept="image/*" onchange="upload(this,'romb_krasnyj_belyj_krupno.jpg','p_r_2')"></label></div>
+        <div class="photo-card"><img src="img/romb_raznye_cveta_vitrina.jpg" id="p_r_3"><label><span>📷</span><input type="file" accept="image/*" onchange="upload(this,'romb_raznye_cveta_vitrina.jpg','p_r_3')"></label></div>
+    </div></div>
+</div>
+
+<div class="section">
+    <div class="section-header"><span>🏘</span><h2>Старый город</h2></div>
+    <div class="section-body"><div class="photo-grid">
+        <div class="photo-card"><img src="img/staryj_gorod_colormix.jpg" id="p_sg_1"><label><span>📷</span><input type="file" accept="image/*" onchange="upload(this,'staryj_gorod_colormix.jpg','p_sg_1')"></label></div>
+        <div class="photo-card"><img src="img/staryj_gorod_seraya_sklad.jpg" id="p_sg_2"><label><span>📷</span><input type="file" accept="image/*" onchange="upload(this,'staryj_gorod_seraya_sklad.jpg','p_sg_2')"></label></div>
+        <div class="photo-card"><img src="img/staryj_gorod_krasnaya_sklad.jpg" id="p_sg_3"><label><span>📷</span><input type="file" accept="image/*" onchange="upload(this,'staryj_gorod_krasnaya_sklad.jpg','p_sg_3')"></label></div>
+    </div></div>
+</div>
+
+<div class="section">
+    <div class="section-header"><span>🚧</span><h2>Бордюры</h2></div>
+    <div class="section-body"><div class="photo-grid">
+        <div class="photo-card"><img src="img/bordur_dorozhnyj_seryj.jpg" id="p_bd_1"><label><span>📷</span><input type="file" accept="image/*" onchange="upload(this,'bordur_dorozhnyj_seryj.jpg','p_bd_1')"></label></div>
+        <div class="photo-card"><img src="img/porebrik_seryj_sklad.jpg" id="p_bd_2"><label><span>📷</span><input type="file" accept="image/*" onchange="upload(this,'porebrik_seryj_sklad.jpg','p_bd_2')"></label></div>
+        <div class="photo-card"><img src="img/porebrik_krasnyj.jpg" id="p_bd_3"><label><span>📷</span><input type="file" accept="image/*" onchange="upload(this,'porebrik_krasnyj.jpg','p_bd_3')"></label></div>
+    </div></div>
+</div>
+
+<div class="section">
+    <div class="section-header"><span>💧</span><h2>Водосток</h2></div>
+    <div class="section-body"><div class="photo-grid" style="grid-template-columns: repeat(2, 1fr);">
+        <div class="photo-card"><img src="img/vodostok_seryj_krupno.jpg" id="p_vs_1"><label><span>📷</span><input type="file" accept="image/*" onchange="upload(this,'vodostok_seryj_krupno.jpg','p_vs_1')"></label></div>
+        <div class="photo-card"><img src="img/vodostok_seryj_sklad.jpg" id="p_vs_2"><label><span>📷</span><input type="file" accept="image/*" onchange="upload(this,'vodostok_seryj_sklad.jpg','p_vs_2')"></label></div>
+    </div></div>
+</div>
+
+<div class="section">
+    <div class="section-header"><span>🚚</span><h2>Доставка</h2></div>
+    <div class="photo-single">
+        <img src="img/dostavka_mashiny.jpg" id="p_deliv">
+        <div class="photo-single-info"><h4>Грузовики</h4><p>Секция доставки</p></div>
+        <label class="btn-upload">Заменить<input type="file" accept="image/*" onchange="upload(this,'dostavka_mashiny.jpg','p_deliv')"></label>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="loading" id="loading"><div class="spinner"></div><p>Загрузка...</p></div>
+
+<script>
+function upload(input, filename, previewId) {
+    const file = input.files[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) { toast('Выберите изображение!', 'error'); return; }
+    if (file.size > 10*1024*1024) { toast('Макс размер 10 МБ', 'error'); return; }
+    
+    document.getElementById('loading').classList.add('show');
+    const fd = new FormData();
+    fd.append('photo', file);
+    fd.append('filename', filename);
+    
+    fetch('upload.php', { method: 'POST', body: fd })
+    .then(r => r.json())
+    .then(d => {
+        document.getElementById('loading').classList.remove('show');
+        if (d.success) {
+            document.getElementById(previewId).src = 'img/' + filename + '?t=' + Date.now();
+            toast('✓ Фото обновлено!', 'success');
+        } else { toast('Ошибка: ' + d.error, 'error'); }
+    })
+    .catch(e => { document.getElementById('loading').classList.remove('show'); toast('Ошибка', 'error'); });
+    input.value = '';
+}
+function toast(msg, type) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast ' + type + ' show';
+    setTimeout(() => t.classList.remove('show'), 2500);
+}
+</script>
+</body>
+</html>
